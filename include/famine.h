@@ -25,6 +25,8 @@
 #  define LOG(...) ((void)0)
 # endif
 
+# define F(i, n) for (int i=0;i<n;i++)
+
 /*
  * Elf64_Ehdr (file header)
  *	e_ident[16]	magic + class(32/64) + endianness + OS ABI

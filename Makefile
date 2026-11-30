@@ -63,6 +63,7 @@ BOLD := '\033[1m'
 #────────────────────────────────  RULES  ────────────────────────────────────#
 $(NAME): $(EXE_OBJ)
 	@$(CC) $(CFLAGS) $(LFLAGS) $(EXE_OBJ) -o $@
+	@strip --strip-all Pestilence
 	@printf "\033[1;32m\n✅ $(NAME) successfully compiled!\n\033[0m"
 
 .PHONY: all

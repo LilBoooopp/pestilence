@@ -29,7 +29,8 @@ uint64_t	highest_vaddr_end(const t_famine *f)
 	uint64_t	end;
 
 	top = 0;
-	for (int i = 0; i < f->ehdr->e_phnum; i++)
+	// for (int i = 0; i < f->ehdr->e_phnum; i++)
+	F(i, f->ehdr->e_phnum)
 	{
 		if (f->phdr[i].p_type != PT_LOAD)
 			continue ;
@@ -44,7 +45,8 @@ int find_segments(t_famine *f)
 {
 	f->note = NULL;
 	f->phdr_vaddr = f->ehdr->e_phoff;
-	for (int i = 0; i < f->ehdr->e_phnum; i++)
+	// for (int i = 0; i < f->ehdr->e_phnum; i++)
+	F(i, f->ehdr->e_phnum)
 	{
 		if (f->phdr[i].p_type == PT_NOTE && !f->note)
 			f->note = &f->phdr[i];
