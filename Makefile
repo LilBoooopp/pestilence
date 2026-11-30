@@ -4,7 +4,7 @@ DEBUG ?= 0
 XXD := xxd
 OBJCOPY := objcopy
 
-CFLAGS := -Wall -Wextra -Werror -Iinclude -MP -MMD -DDEBUG=$(DEBUG) $(if $(DEBUG),-g)
+CFLAGS := -Wall -Wextra -Werror -Iinclude -MP -MMD -DDEBUG=$(DEBUG) $(if $(intcmp $(DEBUG),0),,-g)
 LFLAGS :=
 
 LINK_SCRIPT := linker.ld
