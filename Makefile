@@ -1,5 +1,6 @@
 #───────────────────────────  PROJECT BASICS  ────────────────────────────────#
 NAME := Pestilence
+CC := clang
 DEBUG ?= 0
 XXD := xxd
 OBJCOPY := objcopy

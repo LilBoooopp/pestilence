@@ -2,7 +2,7 @@ SECTIONS
 {
 	. = 0x400000;
 
-    .single_section :
+    .single_section (READONLY):
     {
 		*(._start*)
         *(.text*)
