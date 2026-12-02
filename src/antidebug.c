@@ -1,5 +1,27 @@
 #include "../include/famine.h"
 
+static inline uint64_t rdtsc(void) {
+	uint32_t a, d;
+	asm volatile("rdtsc" : "=a"(a), "=d"(d));
+	return ((uint64_t)d << 32) | a;
+}
+
+#define TIMING_SAMPLES	16
+#define TIMING_THRESHOLD	5000
+
+bool timing_watched(void)
+{
+	uint64_t best = (uint64_t)-1;
+	for (int i = 0; i < TIMING_SAMPLES; i++) {
+		uint64_t t0 = rdtsc();
+		uint64_t t1 = rdtsc();
+		uint64_t d = t1 - t0;
+		if (d < best)
+			best = d;
+	}
+	return best > TIMING_THRESHOLD;
+}
+
 #if NOSTD
 
 bool is_traced(void) {

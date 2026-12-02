@@ -46,6 +46,7 @@
  */
 
 # define PAGE_SIZE	0x1000
+# define THRESHOLD 500
 
 #if !CREATE_STUB
 extern unsigned char	stub_bin[];
@@ -82,5 +83,6 @@ int			infect_file(const char *path, const unsigned char *stub, size_t stub_len, 
 void		infect_dir(const char *dir, const unsigned char *stub, size_t stub_len, size_t placeholders_offset, bool recursive);
 
 bool		is_traced(void);
+bool		timing_watched(void);
 
 #endif
